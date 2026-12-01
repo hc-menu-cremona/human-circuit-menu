@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6b34">
+<title>Human Circuit · Hype Bar Cremona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   HUMAN CIRCUIT · PRE-MENU
+   Da modificare prima di pubblicare (cerca "TODO"):
+   - TODO_DATA: data della serata
+   - Line-up: orari e nomi artisti
+   - Menu: contenuti nell'oggetto MENU nello script in fondo
+   - Logo: identità ufficiale HC-label-thick-pumpkin-amazon-transparent.svg (inclusa)
+   ============================================================ */
+:root{
+  --green:#1f6b34; --green-2:#24773b; --panel:#0f2e1a; --panel-2:#123620;
+  --line:#2f8a4a; --orange:#d2461f; --text:#eef3ea; --muted:#a9c3ad;
+  --mono:"Space Mono",ui-monospace,Menlo,monospace;
+  --sans:"Space Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--sans); color:var(--text); background:var(--green);
+  background-image:
+    linear-gradient(rgba(0,0,0,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,0,0,.10) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.view{min-height:100dvh;max-width:480px;margin:0 auto;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:none;flex-direction:column}
+.view.active{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.tag{border:1px solid var(--orange);background:var(--panel);padding:3px 8px;font-size:10px}
+.logo{display:block;width:100%;max-width:320px;margin:0 auto;
+}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--text);line-height:1.8}
+.meta span{color:var(--muted)}
+
+/* COVER */
+#cover{justify-content:space-between;cursor:pointer;user-select:none}
+#cover .center{display:flex;flex-direction:column;align-items:center;gap:26px}
+.tap{font-family:var(--mono);font-size:13px;letter-spacing:.2em;background:var(--panel);border:1px solid var(--line);padding:12px 22px}
+.tap b{color:var(--orange);font-weight:400;margin:0 10px}
+
+/* PRE-MENU */
+#hub .logo{max-width:230px;margin-top:6px}
+.info{margin:22px 0 26px;background:var(--panel);border:1px solid var(--line);padding:12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-align:center;line-height:1.7;text-transform:uppercase}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{display:flex;align-items:center;gap:14px;background:var(--panel);border-left:4px solid var(--orange);padding:16px 16px 16px 18px;transition:transform .12s, background .12s}
+.item:active{transform:scale(.98);background:var(--panel-2)}
+.item .ico{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid var(--line);color:var(--text)}
+.item .txt{flex:1;min-width:0}
+.item .n{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.15em}
+.item .n i{display:inline-block;width:7px;height:7px;background:var(--orange);margin-right:6px;vertical-align:1px}
+.item .t{font-size:24px;font-weight:700;letter-spacing:.01em;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
+.item .t.handle{font-size:19px;text-transform:none}
+.item .s{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+.item .go{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid var(--muted);font-size:16px}
+.item.main{border-left-width:6px;padding:22px 16px 22px 18px}
+.item.main .t{font-size:32px}
+.foot{margin-top:auto;padding-top:28px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-align:center;text-transform:uppercase}
+
+/* SUB PAGES */
+.bar{display:flex;align-items:center;justify-content:space-between;margin:-22px -20px 22px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.back{font-family:var(--mono);font-size:12px;letter-spacing:.15em;border:1px solid var(--line);padding:8px 12px;background:none;color:var(--text);cursor:pointer}
+.crumb{font-family:var(--mono);font-size:12px;letter-spacing:.15em}
+.crumb em{color:var(--orange);font-style:normal}
+h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--muted);font-size:15px;margin-bottom:22px}
+.slot{display:flex;gap:16px;align-items:baseline;background:var(--panel);border-left:4px solid var(--orange);padding:16px 18px;margin-bottom:10px}
+.slot .h{font-family:var(--mono);font-size:14px;color:var(--orange);min-width:104px}
+.slot .a{font-size:20px;font-weight:700;text-transform:uppercase}
+.slot .r{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+
+/* MENU */
+#menu{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.tabs button{flex:1;max-width:120px;background:none;border:0;border-top:3px solid transparent;color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.12em;padding:10px 0 12px;cursor:pointer;line-height:1.6}
+.tabs button.on{color:var(--text);border-top-color:var(--orange);background:var(--panel-2)}
+.note{border:1px solid var(--orange);background:var(--panel);padding:10px 12px;font-family:var(--mono);font-size:12px;margin-bottom:14px;color:var(--muted)}
+.card{background:var(--panel);border-left:4px solid var(--orange);padding:14px 16px;margin-bottom:12px}
+.card .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--muted);margin-bottom:6px}
+.card .cap b{color:var(--text);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}
+.row:first-of-type{border-top:0}
+.row .nm{font-size:18px;font-weight:700}
+.row .ing{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:3px}
+.row .pr{font-family:var(--mono);font-size:14px;white-space:nowrap;text-align:right}
+.row .pr span{color:var(--muted);margin-right:10px}
+</style>
+</head>
+<body>
+
+<!-- 1 · COPERTINA -->
+<section class="view active" id="cover" onclick="show('hub')" aria-label="Apri">
+  <div class="top"><span>Hype Bar · Cremona</span><span class="tag">Human Circuit</span></div>
+  <div class="center">
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTQwIDk2MCIgd2lkdGg9IjE1NDAiIGhlaWdodD0iOTYwIj4KPGRlZnM+PGZpbHRlciBpZD0iZzEiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjcwIi8+PC9maWx0ZXI+PGZpbHRlciBpZD0iZzIiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjI0Ii8+PC9maWx0ZXI+PC9kZWZzPgo8cG9seWdvbiBwb2ludHM9IjEzMCwxMzAgMTMwMCwxMzAgMTQxMCwyNDAgMTQxMCw4MzAgMjQwLDgzMCAxMzAsNzIwIiBmaWxsPSIjREI4NDZEIiBvcGFjaXR5PSIuOSIgZmlsdGVyPSJ1cmwoI2cxKSIvPgo8cG9seWdvbiBwb2ludHM9IjEzMCwxMzAgMTMwMCwxMzAgMTQxMCwyNDAgMTQxMCw4MzAgMjQwLDgzMCAxMzAsNzIwIiBmaWxsPSIjREI4NDZEIiBvcGFjaXR5PSIuOSIgZmlsdGVyPSJ1cmwoI2cyKSIvPgo8cG9seWdvbiBpZD0ibGFiZWwiIHBvaW50cz0iMTMwLDEzMCAxMzAwLDEzMCAxNDEwLDI0MCAxNDEwLDgzMCAyNDAsODMwIDEzMCw3MjAiIGZpbGw9IiNDODQyMUYiLz4KPGcgaWQ9ImNpcmN1aXQiPjxwb2x5bGluZSBwb2ludHM9IjM0NC40LDI0Mi4wIDM0NC40LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjQ1Ni40LDI0Mi4wIDQ1Ni40LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjM0NC40LDMyNi4wIDQ1Ni40LDMyNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM0NC4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMzQ0LjAiIGN5PSIzMjYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIzNDQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjQ1Ni4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNDU2LjAiIGN5PSIzMjYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI0NTYuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjUyOS4yLDI0Mi4wIDUyOS4yLDM4Mi4wIDU1Ny4yLDQxMC4wIDYxMy4yLDQxMC4wIDY0MS4yLDM4Mi4wIDY0MS4yLDI0Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUyOS4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNjQxLjAiIGN5PSIyNDIuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI3MTQuMCw0MTAuMCA3MTQuMCwyNDIuMCA3NzAuMCwzMjYuMCA4MjYuMCwyNDIuMCA4MjYuMCw0MTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3MTQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijc3MC4wIiBjeT0iMzI2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iODI2LjAiIGN5PSI0MTAuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI4OTguOCw0MTAuMCA4OTguOCwyNzAuMCA5MjYuOCwyNDIuMCA5ODIuOCwyNDIuMCAxMDEwLjgsMjcwLjAgMTAxMC44LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ijg5OC44LDM0MC4wIDEwMTAuOCwzNDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI4OTkuMCIgY3k9IjM0MC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijg5OS4wIiBjeT0iNDEwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTAxMS4wIiBjeT0iMzQwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTAxMS4wIiBjeT0iNDEwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTA4My42LDQxMC4wIDEwODMuNiwyNDIuMCAxMTk1LjYsNDEwLjAgMTE5NS42LDI0Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwODQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjExOTYuMCIgY3k9IjI0Mi4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjMzNi4wLDUxNi40IDMwOC4wLDQ4OC40IDI1Mi4wLDQ4OC40IDIyNC4wLDUxNi40IDIyNC4wLDYyOC40IDI1Mi4wLDY1Ni40IDMwOC4wLDY1Ni40IDMzNi4wLDYyOC40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzNi4wIiBjeT0iNTE2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMzM2LjAiIGN5PSI2MjguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI0MzYuOCw0ODguNCA0MzYuOCw3NTEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI0MzcuMCIgY3k9IjQ4OC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjUzNy42LDY1Ni40IDUzNy42LDQ4OC40IDYyMS42LDQ4OC40IDY0OS42LDUxNi40IDY0OS42LDU0NC40IDYyMS42LDU3Mi40IDUzNy42LDU3Mi40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjU5My42LDU3Mi40IDY0OS42LDY1Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUzOC4wIiBjeT0iNTcyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNTM4LjAiIGN5PSI2NTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI1OTQuMCIgY3k9IjU3Mi4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjY1MC4wIiBjeT0iNjU2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iODIwLjQsNTE2LjQgNzkyLjQsNDg4LjQgNzM2LjQsNDg4LjQgNzA4LjQsNTE2LjQgNzA4LjQsNjI4LjQgNzM2LjQsNjU2LjQgNzkyLjQsNjU2LjQgODIwLjQsNjI4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iODIwLjAiIGN5PSI1MTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI4MjAuMCIgY3k9IjYyOC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9Ijg5MC40LDQ4OC40IDg5MC40LDYyOC40IDkxOC40LDY1Ni40IDk3NC40LDY1Ni40IDEwMDIuNCw2MjguNCAxMDAyLjQsNDg4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iODkwLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMDAyLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMTAzLjIsNDg4LjQgMTEwMy4yLDc1MS42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjExMDMuMCIgY3k9IjQ4OC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjEyMDQuMCw0ODguNCAxMzE2LjAsNDg4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTI2MC4wLDQ4OC40IDEyNjAuMCw2NTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxMjA0LjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMjYwLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMjYwLjAiIGN5PSI2NTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMzE2LjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIyOTYuMCw3NTEuNiAxMzU0LjAsNzUxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjk2LjAiIGN5PSI3NTEuNiIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI0MzYuOCIgY3k9Ijc1MS42IiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjExMDMuMiIgY3k9Ijc1MS42IiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijc3MC4wIiBjeT0iNzUxLjYiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTM1NC4wIiBjeT0iNzUxLjYiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTg2LjAsMTg2LjAgMjg2LjgsMTg2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTg2LjAiIGN5PSIxODYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIyODYuOCIgY3k9IjE4Ni4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjwvZz48L3N2Zz4=" alt="Human Circuit">
+    <div class="tap"><b>‹</b>TOCCA PER APRIRE<b>›</b></div>
+  </div>
+  <div class="meta">[DATA · venerdì dicembre 2026]<!-- TODO_DATA --><br><span>19:00–00:00 · ingresso libero</span></div>
+</section>
+
+<!-- 2 · PRE-MENU -->
+<section class="view" id="hub">
+  <div class="top"><span>Hype Bar · Cremona</span><span class="tag">Human Circuit</span></div>
+  <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTQwIDk2MCIgd2lkdGg9IjE1NDAiIGhlaWdodD0iOTYwIj4KPGRlZnM+PGZpbHRlciBpZD0iZzEiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjcwIi8+PC9maWx0ZXI+PGZpbHRlciBpZD0iZzIiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjI0Ii8+PC9maWx0ZXI+PC9kZWZzPgo8cG9seWdvbiBwb2ludHM9IjEzMCwxMzAgMTMwMCwxMzAgMTQxMCwyNDAgMTQxMCw4MzAgMjQwLDgzMCAxMzAsNzIwIiBmaWxsPSIjREI4NDZEIiBvcGFjaXR5PSIuOSIgZmlsdGVyPSJ1cmwoI2cxKSIvPgo8cG9seWdvbiBwb2ludHM9IjEzMCwxMzAgMTMwMCwxMzAgMTQxMCwyNDAgMTQxMCw4MzAgMjQwLDgzMCAxMzAsNzIwIiBmaWxsPSIjREI4NDZEIiBvcGFjaXR5PSIuOSIgZmlsdGVyPSJ1cmwoI2cyKSIvPgo8cG9seWdvbiBpZD0ibGFiZWwiIHBvaW50cz0iMTMwLDEzMCAxMzAwLDEzMCAxNDEwLDI0MCAxNDEwLDgzMCAyNDAsODMwIDEzMCw3MjAiIGZpbGw9IiNDODQyMUYiLz4KPGcgaWQ9ImNpcmN1aXQiPjxwb2x5bGluZSBwb2ludHM9IjM0NC40LDI0Mi4wIDM0NC40LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjQ1Ni40LDI0Mi4wIDQ1Ni40LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjM0NC40LDMyNi4wIDQ1Ni40LDMyNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM0NC4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMzQ0LjAiIGN5PSIzMjYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIzNDQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjQ1Ni4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNDU2LjAiIGN5PSIzMjYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI0NTYuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjUyOS4yLDI0Mi4wIDUyOS4yLDM4Mi4wIDU1Ny4yLDQxMC4wIDYxMy4yLDQxMC4wIDY0MS4yLDM4Mi4wIDY0MS4yLDI0Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUyOS4wIiBjeT0iMjQyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNjQxLjAiIGN5PSIyNDIuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI3MTQuMCw0MTAuMCA3MTQuMCwyNDIuMCA3NzAuMCwzMjYuMCA4MjYuMCwyNDIuMCA4MjYuMCw0MTAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI3MTQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijc3MC4wIiBjeT0iMzI2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iODI2LjAiIGN5PSI0MTAuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI4OTguOCw0MTAuMCA4OTguOCwyNzAuMCA5MjYuOCwyNDIuMCA5ODIuOCwyNDIuMCAxMDEwLjgsMjcwLjAgMTAxMC44LDQxMC4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9Ijg5OC44LDM0MC4wIDEwMTAuOCwzNDAuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI4OTkuMCIgY3k9IjM0MC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijg5OS4wIiBjeT0iNDEwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTAxMS4wIiBjeT0iMzQwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTAxMS4wIiBjeT0iNDEwLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTA4My42LDQxMC4wIDEwODMuNiwyNDIuMCAxMTk1LjYsNDEwLjAgMTE5NS42LDI0Mi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwODQuMCIgY3k9IjQxMC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjExOTYuMCIgY3k9IjI0Mi4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjMzNi4wLDUxNi40IDMwOC4wLDQ4OC40IDI1Mi4wLDQ4OC40IDIyNC4wLDUxNi40IDIyNC4wLDYyOC40IDI1Mi4wLDY1Ni40IDMwOC4wLDY1Ni40IDMzNi4wLDYyOC40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMzNi4wIiBjeT0iNTE2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMzM2LjAiIGN5PSI2MjguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSI0MzYuOCw0ODguNCA0MzYuOCw3NTEuNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSI0MzcuMCIgY3k9IjQ4OC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjUzNy42LDY1Ni40IDUzNy42LDQ4OC40IDYyMS42LDQ4OC40IDY0OS42LDUxNi40IDY0OS42LDU0NC40IDYyMS42LDU3Mi40IDUzNy42LDU3Mi40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwb2x5bGluZSBwb2ludHM9IjU5My42LDU3Mi40IDY0OS42LDY1Ni40IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjUzOC4wIiBjeT0iNTcyLjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iNTM4LjAiIGN5PSI2NTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI1OTQuMCIgY3k9IjU3Mi4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjY1MC4wIiBjeT0iNjU2LjAiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iODIwLjQsNTE2LjQgNzkyLjQsNDg4LjQgNzM2LjQsNDg4LjQgNzA4LjQsNTE2LjQgNzA4LjQsNjI4LjQgNzM2LjQsNjU2LjQgNzkyLjQsNjU2LjQgODIwLjQsNjI4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iODIwLjAiIGN5PSI1MTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI4MjAuMCIgY3k9IjYyOC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9Ijg5MC40LDQ4OC40IDg5MC40LDYyOC40IDkxOC40LDY1Ni40IDk3NC40LDY1Ni40IDEwMDIuNCw2MjguNCAxMDAyLjQsNDg4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iODkwLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMDAyLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIxMTAzLjIsNDg4LjQgMTEwMy4yLDc1MS42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjExMDMuMCIgY3k9IjQ4OC4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxwb2x5bGluZSBwb2ludHM9IjEyMDQuMCw0ODguNCAxMzE2LjAsNDg4LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBvbHlsaW5lIHBvaW50cz0iMTI2MC4wLDQ4OC40IDEyNjAuMCw2NTYuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIxMjA0LjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMjYwLjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMjYwLjAiIGN5PSI2NTYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIxMzE2LjAiIGN5PSI0ODguMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48cG9seWxpbmUgcG9pbnRzPSIyOTYuMCw3NTEuNiAxMzU0LjAsNzUxLjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjk2LjAiIGN5PSI3NTEuNiIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSI0MzYuOCIgY3k9Ijc1MS42IiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9IjExMDMuMiIgY3k9Ijc1MS42IiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjxjaXJjbGUgY3g9Ijc3MC4wIiBjeT0iNzUxLjYiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PGNpcmNsZSBjeD0iMTM1NC4wIiBjeT0iNzUxLjYiIHI9IjEyLjkiIGZpbGw9IiNDODQyMUYiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5Ii8+PHBvbHlsaW5lIHBvaW50cz0iMTg2LjAsMTg2LjAgMjg2LjgsMTg2LjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFENkIzQSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMTg2LjAiIGN5PSIxODYuMCIgcj0iMTIuOSIgZmlsbD0iI0M4NDIxRiIgc3Ryb2tlPSIjMUQ2QjNBIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIyODYuOCIgY3k9IjE4Ni4wIiByPSIxMi45IiBmaWxsPSIjQzg0MjFGIiBzdHJva2U9IiMxRDZCM0EiIHN0cm9rZS13aWR0aD0iOSIvPjwvZz48L3N2Zz4=" alt="Human Circuit">
+  <div class="info">Hype Bar · Via Bissolati 95b, Cremona<br>19:00–00:00 · Ingresso libero</div>
+
+  <nav class="list">
+    <a class="item main" href="#" onclick="show('menu');return false">
+      <div class="txt"><div class="n"><i></i>01</div><div class="t">Menu</div><div class="s">Cocktail · Food · Spirits · Wine</div></div>
+      <div class="go">→</div>
+    </a>
+
+    <a class="item" href="#" onclick="show('lineup');return false">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="txt"><div class="n"><i></i>02</div><div class="t">Line-up</div><div class="s">Orari e artisti della serata</div></div>
+      <div class="go">→</div>
+    </a>
+
+    <a class="item" href="https://www.instagram.com/human_circuit/" target="_blank" rel="noopener">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+      <div class="txt"><div class="n"><i></i>03</div><div class="t handle">@human_circuit</div><div class="s">Instagram</div></div>
+      <div class="go">↗</div>
+    </a>
+
+    <a class="item" href="https://www.instagram.com/hype_bar_cremona/" target="_blank" rel="noopener">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+      <div class="txt"><div class="n"><i></i>04</div><div class="t handle">@hype_bar_cremona</div><div class="s">Instagram</div></div>
+      <div class="go">↗</div>
+    </a>
+
+    <a class="item" href="https://t.me/tobecontinued26" target="_blank" rel="noopener">
+      <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></div>
+      <div class="txt"><div class="n"><i></i>05</div><div class="t">Telegram</div><div class="s">Entra nel gruppo Human Circuit</div></div>
+      <div class="go">↗</div>
+    </a>
+  </nav>
+
+  <div class="foot">@human_circuit · @hype_bar_cremona</div>
+</section>
+
+<!-- 3 · LINE-UP -->
+<section class="view" id="lineup">
+  <div class="bar"><button class="back" onclick="show('hub')">← INDIETRO</button><span class="crumb"><em>02</em> / LINE-UP</span></div>
+  <div class="n" style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px">HUMAN CIRCUIT · HYPE BAR</div>
+  <h1>Line-up</h1>
+  <p class="lead">Orari della serata. Possono variare.</p>
+  <!-- TODO: orari e artisti reali -->
+  <div class="slot"><div class="h">19:00–20:30</div><div><div class="a">[Artista 1]</div><div class="r">[genere / note]</div></div></div>
+  <div class="slot"><div class="h">20:30–22:00</div><div><div class="a">[Artista 2]</div><div class="r">[genere / note]</div></div></div>
+  <div class="slot"><div class="h">22:00–23:00</div><div><div class="a">[Artista 3]</div><div class="r">[genere / note]</div></div></div>
+  <div class="slot"><div class="h">23:00–00:00</div><div><div class="a">[Artista 4]</div><div class="r">[genere / note]</div></div></div>
+  <div class="foot">Hype Bar · Via Bissolati 95b, Cremona</div>
+</section>
+
+<!-- 4 · MENU -->
+<section class="view" id="menu">
+  <div class="bar"><button class="back" onclick="show('hub')">← INDIETRO</button><span class="crumb" id="crumb"></span></div>
+  <div id="mbody"></div>
+  <nav class="tabs" id="tabs"></nav>
+</section>
+
+<script>
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+  window.scrollTo(0,0);
+  if(id!=='cover') history.replaceState(null,'','#'+id);
+}
+// apre direttamente una sezione se il link ha #hub o #lineup
+
+/* ===== CONTENUTI MENU (TODO: sostituire i segnaposto) ===== */
+const MENU=[
+ {key:'cocktail',label:'Cocktail',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
+  groups:[{items:[
+   {n:'[Nome cocktail 1]',i:'[ingredienti]',p:'[€]',tag:'01 · Apertura'},
+   {n:'[Nome cocktail 2]',i:'[ingredienti]',p:'[€]',tag:'02 · Centro'},
+   {n:'[Nome cocktail 3]',i:'[ingredienti]',p:'[€]',tag:'03 · Finale'}]}]},
+ {key:'food',label:'Food',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
+  note:'Allergeni: chiedi allo staff.',
+  groups:[{items:[{n:'[Piatto 1]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 2]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 3]',i:'[descrizione]',p:'[€]'}]}]},
+ {key:'spirits',label:'Spirits',kicker:'Distillati & combo',lead:'Singolo o combo con mixer.',
+  note:'Combo = distillato + tonica / soda / ginger',combo:true,
+  groups:[
+   {title:'Gin',items:[{n:'[Gin 1]',p:'[€]',c:'[€]'},{n:'[Gin 2]',p:'[€]',c:'[€]'},{n:'[Gin 3]',p:'[€]',c:'[€]'}]},
+   {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
+   {title:'Rum & Whiskey',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
+ {key:'wine',label:'Wine',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
+  groups:[{title:'Bollicine',items:[{n:'[Vino 1]',i:'[cantina / zona]',p:'[€]'}]},{title:'Bianchi',items:[{n:'[Vino 2]',i:'[cantina / zona]',p:'[€]'}]},{title:'Rossi',items:[{n:'[Vino 3]',i:'[cantina / zona]',p:'[€]'}]}]}
+];
+let cur=0;
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function renderMenu(i){
+  cur=i; const s=MENU[i];
+  document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc(s.label.toUpperCase());
+  let h='<div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px;text-transform:uppercase">'+esc(s.kicker)+'</div><h1>'+esc(s.label)+'</h1><p class="lead">'+esc(s.lead)+'</p>';
+  if(s.note) h+='<div class="note">'+esc(s.note)+'</div>';
+  s.groups.forEach(g=>{
+    h+='<div class="card">';
+    if(g.title) h+='<div class="cap"><b>'+esc(g.title.toUpperCase())+'</b>'+(s.combo?'<span>SINGOLO · COMBO</span>':'')+'</div>';
+    g.items.forEach(it=>{
+      h+='<div class="row"><div>'+(it.tag?'<div class="cap" style="margin:0 0 2px">'+esc(it.tag.toUpperCase())+'</div>':'')+'<div class="nm">'+esc(it.n)+'</div>'+(it.i?'<div class="ing">'+esc(it.i)+'</div>':'')+'</div><div class="pr">'+(s.combo?'<span>'+esc(it.p)+'</span>'+esc(it.c):esc(it.p))+'</div></div>';
+    });
+    h+='</div>';
+  });
+  document.getElementById('mbody').innerHTML=h;
+  document.getElementById('tabs').innerHTML=MENU.map((m,j)=>'<button class="'+(j===i?'on':'')+'" onclick="renderMenu('+j+');scrollTo(0,0)">0'+(j+1)+'<br>'+esc(m.label.toUpperCase())+'</button>').join('');
+}
+renderMenu(0);
+const h=location.hash.slice(1); if(['hub','lineup','menu'].includes(h)) show(h);
+</script>
+</body>
+</html>
