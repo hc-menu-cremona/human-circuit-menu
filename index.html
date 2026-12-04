@@ -199,10 +199,11 @@ function show(id){
 /* ===== CONTENUTI MENU (TODO: sostituire i segnaposto) ===== */
 const MENU=[
  {key:'cocktail',label:'Cocktail',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
+  note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
-   {n:'[Nome cocktail 1]',i:'[ingredienti]',p:'[€]',tag:'01 · Apertura'},
-   {n:'[Nome cocktail 2]',i:'[ingredienti]',p:'[€]',tag:'02 · Centro'},
-   {n:'[Nome cocktail 3]',i:'[ingredienti]',p:'[€]',tag:'03 · Finale'}]}]},
+   {n:'DARK',i:'Vodka al caffè · shrub di banana · cioccolato · caffè moka — servito caldo o freddo',p:'[€]',tag:'01 · Apertura'},
+   {n:'DEEP',i:'Rum al matcha · kiwi · mela — brilla sotto la luce UV',p:'[€]',tag:'02 · Centro'},
+   {n:'GROOVE',i:'Campari · whisky · Angostura · tonica — lungo e a basso costo',p:'[€]',tag:'03 · Finale'}]}]},
  {key:'food',label:'Food',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
   note:'Allergeni: chiedi allo staff.',
   groups:[{items:[{n:'[Piatto 1]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 2]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 3]',i:'[descrizione]',p:'[€]'}]}]},
@@ -218,8 +219,8 @@ const MENU=[
 let cur=0;
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
- {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',
-  groups:[{items:[{n:'[Cocktail name 1]',i:'[ingredients]',tag:'01 · Opening'},{n:'[Cocktail name 2]',i:'[ingredients]',tag:'02 · Middle'},{n:'[Cocktail name 3]',i:'[ingredients]',tag:'03 · Closing'}]}]},
+ {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Recipes owned by the Human Circuit crew. Available while stocks last.',
+  groups:[{items:[{n:'DARK',i:'Coffee vodka · banana shrub · chocolate · moka coffee — served hot or cold',tag:'01 · Opening'},{n:'DEEP',i:'Matcha rum · kiwi · apple — glows under UV light',tag:'02 · Middle'},{n:'GROOVE',i:'Campari · whisky · Angostura · tonic — long and low-cost',tag:'03 · Closing'}]}]},
  {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask the staff.',
   groups:[{items:[{n:'[Dish 1]',i:'[description]'},{n:'[Dish 2]',i:'[description]'},{n:'[Dish 3]',i:'[description]'}]}]},
  {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
