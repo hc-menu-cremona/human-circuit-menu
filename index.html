@@ -201,7 +201,7 @@ const MENU=[
  {key:'cocktail',label:'Cocktail',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
   note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
-   {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo, o con ghiaccio.',p:'[€]'},
+   {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo, o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
    {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco, vivace, e brilla sotto le luci.',p:'[€]'},
    {n:'GROOVE',d:'Campari, whisky e Angostura con top di tonica — amaro, intenso e lungo.',p:'[€]'}]}]},
  {key:'food',label:'Food',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
@@ -220,7 +220,7 @@ let cur=0;
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
  {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Recipes owned by the Human Circuit crew. Available while stocks last.',
-  groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with fresh moka — served hot, or over ice.'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh, lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense and long.'}]}]},
+  groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with fresh moka — served hot, or over ice.',x:'Whipped cream on request +€0.50'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh, lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense and long.'}]}]},
  {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask the staff.',
   groups:[{items:[{n:'[Dish 1]',i:'[description]'},{n:'[Dish 2]',i:'[description]'},{n:'[Dish 3]',i:'[description]'}]}]},
  {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
@@ -241,7 +241,7 @@ function renderMenu(i){
     h+='<div class="card">';
     if(g.title) h+='<div class="cap"><b>'+esc(g.title.toUpperCase())+'</b>'+(s.combo?'<span>'+comboLbl+'</span>':'')+'</div>';
     g.items.forEach(it=>{
-      h+='<div class="row"><div>'+(it.tag?'<div class="cap" style="margin:0 0 2px">'+esc(it.tag.toUpperCase())+'</div>':'')+'<div class="nm">'+esc(it.n)+'</div>'+(it.d?'<div class="ing">'+esc(it.d)+'</div>':'')+(it.i?'<div class="ing">'+esc(it.i)+'</div>':'')+'</div><div class="pr">'+(s.combo?'<span>'+esc(it.p)+'</span>'+esc(it.c):esc(it.p))+'</div></div>';
+      h+='<div class="row"><div>'+(it.tag?'<div class="cap" style="margin:0 0 2px">'+esc(it.tag.toUpperCase())+'</div>':'')+'<div class="nm">'+esc(it.n)+'</div>'+(it.d?'<div class="ing">'+esc(it.d)+'</div>':'')+(it.x?'<div class="ing" style="font-size:11px;margin-top:6px">'+esc(it.x)+'</div>':'')+(it.i?'<div class="ing">'+esc(it.i)+'</div>':'')+'</div><div class="pr">'+(s.combo?'<span>'+esc(it.p)+'</span>'+esc(it.c):esc(it.p))+'</div></div>';
     });
     h+='</div>';
   });
