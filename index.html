@@ -201,9 +201,9 @@ const MENU=[
  {key:'cocktail',label:'Cocktail',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
   note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
-   {n:'DARK',i:'Vodka al caffè · shrub di banana · cioccolato · caffè moka — servito caldo o freddo',p:'[€]',tag:'01 · Apertura'},
-   {n:'DEEP',i:'Rum al matcha · kiwi · mela — brilla sotto la luce UV',p:'[€]',tag:'02 · Centro'},
-   {n:'GROOVE',i:'Campari · whisky · Angostura · tonica — lungo e a basso costo',p:'[€]',tag:'03 · Finale'}]}]},
+   {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo, o con ghiaccio.',i:'Vodka al caffè · shrub di banana · cioccolato · caffè moka — servito caldo o freddo',p:'[€]',tag:'01 · Apertura'},
+   {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco, vivace, e brilla sotto le luci.',i:'Rum al matcha · kiwi · mela — brilla sotto la luce UV',p:'[€]',tag:'02 · Centro'},
+   {n:'GROOVE',d:'Campari, whisky e Angostura con top di tonica — amaro, intenso e lungo.',i:'Campari · whisky · Angostura · tonica — lungo e a basso costo',p:'[€]',tag:'03 · Finale'}]}]},
  {key:'food',label:'Food',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
   note:'Allergeni: chiedi allo staff.',
   groups:[{items:[{n:'[Piatto 1]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 2]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 3]',i:'[descrizione]',p:'[€]'}]}]},
@@ -220,7 +220,7 @@ let cur=0;
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
  {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Recipes owned by the Human Circuit crew. Available while stocks last.',
-  groups:[{items:[{n:'DARK',i:'Coffee vodka · banana shrub · chocolate · moka coffee — served hot or cold',tag:'01 · Opening'},{n:'DEEP',i:'Matcha rum · kiwi · apple — glows under UV light',tag:'02 · Middle'},{n:'GROOVE',i:'Campari · whisky · Angostura · tonic — long and low-cost',tag:'03 · Closing'}]}]},
+  groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with fresh moka — served hot, or over ice.',i:'Coffee vodka · banana shrub · chocolate · moka coffee — served hot or cold',tag:'01 · Opening'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh, lively, and it glows under the lights.',i:'Matcha rum · kiwi · apple — glows under UV light',tag:'02 · Middle'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense and long.',i:'Campari · whisky · Angostura · tonic — long and low-cost',tag:'03 · Closing'}]}]},
  {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask the staff.',
   groups:[{items:[{n:'[Dish 1]',i:'[description]'},{n:'[Dish 2]',i:'[description]'},{n:'[Dish 3]',i:'[description]'}]}]},
  {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
@@ -241,7 +241,7 @@ function renderMenu(i){
     h+='<div class="card">';
     if(g.title) h+='<div class="cap"><b>'+esc(g.title.toUpperCase())+'</b>'+(s.combo?'<span>'+comboLbl+'</span>':'')+'</div>';
     g.items.forEach(it=>{
-      h+='<div class="row"><div>'+(it.tag?'<div class="cap" style="margin:0 0 2px">'+esc(it.tag.toUpperCase())+'</div>':'')+'<div class="nm">'+esc(it.n)+'</div>'+(it.i?'<div class="ing">'+esc(it.i)+'</div>':'')+'</div><div class="pr">'+(s.combo?'<span>'+esc(it.p)+'</span>'+esc(it.c):esc(it.p))+'</div></div>';
+      h+='<div class="row"><div>'+(it.tag?'<div class="cap" style="margin:0 0 2px">'+esc(it.tag.toUpperCase())+'</div>':'')+'<div class="nm">'+esc(it.n)+'</div>'+(it.d?'<div class="ing">'+esc(it.d)+'</div>':'')+(it.i?'<div class="ing">'+esc(it.i)+'</div>':'')+'</div><div class="pr">'+(s.combo?'<span>'+esc(it.p)+'</span>'+esc(it.c):esc(it.p))+'</div></div>';
     });
     h+='</div>';
   });
