@@ -198,22 +198,22 @@ function show(id){
 
 /* ===== CONTENUTI MENU (TODO: sostituire i segnaposto) ===== */
 const MENU=[
- {key:'cocktail',label:'Cocktail',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
+ {key:'cocktail',label:'Cocktail',title:'Signature cocktails',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
   note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
    {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo, o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
    {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco, vivace, e brilla sotto le luci.',p:'[€]'},
    {n:'GROOVE',d:'Campari, whisky e Angostura con top di tonica — amaro, intenso e lungo.',p:'[€]'}]}]},
- {key:'food',label:'Food',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
+ {key:'food',label:'Food',title:'Cibo',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
   note:'Allergeni: chiedi allo staff.',
   groups:[{items:[{n:'[Piatto 1]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 2]',i:'[descrizione]',p:'[€]'},{n:'[Piatto 3]',i:'[descrizione]',p:'[€]'}]}]},
- {key:'spirits',label:'Spirits',kicker:'Distillati & combo',lead:'Singolo o combo con mixer.',
+ {key:'spirits',label:'Spirits',title:'Distillati',kicker:'Distillati & combo',lead:'Singolo o combo con mixer.',
   note:'Combo = distillato + tonica / soda / ginger',combo:true,
   groups:[
    {title:'Gin',items:[{n:'[Gin 1]',p:'[€]',c:'[€]'},{n:'[Gin 2]',p:'[€]',c:'[€]'},{n:'[Gin 3]',p:'[€]',c:'[€]'}]},
    {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
    {title:'Rum & Whiskey',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
- {key:'wine',label:'Wine',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
+ {key:'wine',label:'Wine',title:'Vino',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
   groups:[{title:'Bollicine',items:[{n:'[Vino 1]',i:'[cantina / zona]',p:'[€]'}]},{title:'Bianchi',items:[{n:'[Vino 2]',i:'[cantina / zona]',p:'[€]'}]},{title:'Rossi',items:[{n:'[Vino 3]',i:'[cantina / zona]',p:'[€]'}]}]},
  {key:'beer',label:'Beer',title:'Birre',kicker:'Birre',lead:'',
   groups:[{items:[{n:'[Birra 1]',p:'[€]'},{n:'[Birra 2]',p:'[€]'}]}]},
@@ -221,6 +221,9 @@ const MENU=[
   groups:[{items:[{n:'[Soft drink 1]',p:'[€]'},{n:'[Soft drink 2]',p:'[€]'}]}]}
 ];
 let cur=0;
+const TABS_IT=['Signature cocktails','Cibo','Distillati','Vino','Birre','Soft drink'];
+const TABS_EN=['Cocktail','Food','Spirits','Wine','Beer','Soft drinks'];
+const TITLES_EN=['Cocktail','Food','Spirits','Wine','Beers','Soft drinks'];
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
  {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Recipes owned by the Human Circuit crew. Available while stocks last.',
@@ -237,7 +240,7 @@ const MENU_EN=[
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderMenu(i){
   cur=i; const b=MENU[i]; const E=LANG_NOW==='en'?MENU_EN[i]:null;
-  const s=E?{label:b.label,title:E.title||b.title,combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
+  const s=E?{label:b.label,title:TITLES_EN[i],combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
     groups:b.groups.map((g,gi)=>{const eg=E.groups[gi]||{};return {title:eg.title||g.title,items:g.items.map((it,ii)=>{const ei=(eg.items&&eg.items[ii])||{};return Object.assign({},it,ei)})}})}:b;
   const comboLbl=E&&E.combo?E.combo:'SINGOLO · COMBO';
   document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc((s.title||s.label).toUpperCase());
@@ -252,7 +255,7 @@ function renderMenu(i){
     h+='</div>';
   });
   document.getElementById('mbody').innerHTML=h;
-  document.getElementById('tabs').innerHTML=MENU.map((m,j)=>'<button class="'+(j===i?'on':'')+'" onclick="renderMenu('+j+');scrollTo(0,0)">0'+(j+1)+'<br>'+esc(m.label.toUpperCase())+'</button>').join('');
+  document.getElementById('tabs').innerHTML=MENU.map((m,j)=>'<button class="'+(j===i?'on':'')+'" onclick="renderMenu('+j+');scrollTo(0,0)">0'+(j+1)+'<br>'+esc((LANG_NOW==='en'?TABS_EN:TABS_IT)[j].toUpperCase())+'</button>').join('');
 }
 renderMenu(0);
 try{var sv=localStorage.getItem('hc_lang');if(sv==='en')setLang('en');else setLang('it')}catch(e){setLang('it')}
