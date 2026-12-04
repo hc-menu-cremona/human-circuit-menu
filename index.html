@@ -214,7 +214,11 @@ const MENU=[
    {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
    {title:'Rum & Whiskey',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
  {key:'wine',label:'Wine',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
-  groups:[{title:'Bollicine',items:[{n:'[Vino 1]',i:'[cantina / zona]',p:'[€]'}]},{title:'Bianchi',items:[{n:'[Vino 2]',i:'[cantina / zona]',p:'[€]'}]},{title:'Rossi',items:[{n:'[Vino 3]',i:'[cantina / zona]',p:'[€]'}]}]}
+  groups:[{title:'Bollicine',items:[{n:'[Vino 1]',i:'[cantina / zona]',p:'[€]'}]},{title:'Bianchi',items:[{n:'[Vino 2]',i:'[cantina / zona]',p:'[€]'}]},{title:'Rossi',items:[{n:'[Vino 3]',i:'[cantina / zona]',p:'[€]'}]}]},
+ {key:'beer',label:'Beer',title:'Birre',kicker:'Birre',lead:'',
+  groups:[{items:[{n:'[Birra 1]',p:'[€]'},{n:'[Birra 2]',p:'[€]'}]}]},
+ {key:'soft',label:'Soft',title:'Soft drink',kicker:'Analcolici',lead:'',
+  groups:[{items:[{n:'[Soft drink 1]',p:'[€]'},{n:'[Soft drink 2]',p:'[€]'}]}]}
 ];
 let cur=0;
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
@@ -226,16 +230,18 @@ const MENU_EN=[
  {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
   groups:[{title:'Gin'},{title:'Vodka'},{title:'Rum & Whiskey'}]},
  {kicker:'Wine selection',lead:'By the glass or by the bottle.',
-  groups:[{title:'Sparkling',items:[{n:'[Wine 1]',i:'[winery / area]'}]},{title:'White',items:[{n:'[Wine 2]',i:'[winery / area]'}]},{title:'Red',items:[{n:'[Wine 3]',i:'[winery / area]'}]}]}
+  groups:[{title:'Sparkling',items:[{n:'[Wine 1]',i:'[winery / area]'}]},{title:'White',items:[{n:'[Wine 2]',i:'[winery / area]'}]},{title:'Red',items:[{n:'[Wine 3]',i:'[winery / area]'}]}]},
+ {title:'Beers',kicker:'Beers',lead:'',groups:[{items:[{n:'[Beer 1]'},{n:'[Beer 2]'}]}]},
+ {title:'Soft drinks',kicker:'Non-alcoholic',lead:'',groups:[{items:[{n:'[Soft drink 1]'},{n:'[Soft drink 2]'}]}]}
 ];
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderMenu(i){
   cur=i; const b=MENU[i]; const E=LANG_NOW==='en'?MENU_EN[i]:null;
-  const s=E?{label:b.label,combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
+  const s=E?{label:b.label,title:E.title||b.title,combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
     groups:b.groups.map((g,gi)=>{const eg=E.groups[gi]||{};return {title:eg.title||g.title,items:g.items.map((it,ii)=>{const ei=(eg.items&&eg.items[ii])||{};return Object.assign({},it,ei)})}})}:b;
   const comboLbl=E&&E.combo?E.combo:'SINGOLO · COMBO';
-  document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc(s.label.toUpperCase());
-  let h='<div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px;text-transform:uppercase">'+esc(s.kicker)+'</div><h1>'+esc(s.label)+'</h1><p class="lead">'+esc(s.lead)+'</p>';
+  document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc((s.title||s.label).toUpperCase());
+  let h='<div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px;text-transform:uppercase">'+esc(s.kicker)+'</div><h1>'+esc(s.title||s.label)+'</h1><p class="lead">'+esc(s.lead)+'</p>';
   if(s.note) h+='<div class="note">'+esc(s.note)+'</div>';
   s.groups.forEach(g=>{
     h+='<div class="card">';
