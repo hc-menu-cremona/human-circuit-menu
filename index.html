@@ -236,9 +236,9 @@ const MENU=[
    {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
    {title:'Rum & Whiskey',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
  {key:'wine',label:'Wine',title:'Vino',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
-  groups:[{title:'Bollicine',items:[{n:'[Vino 1]',i:'[cantina / zona]',p:'[€]'}]},{title:'Bianchi',items:[{n:'Lugana',i:'Bianco fermo',p:'[€]'},{n:'Donnafugata',i:'Bianco fermo',p:'[€]'}]},{title:'Rossi',items:[{n:'[Vino 3]',i:'[cantina / zona]',p:'[€]'}]}]},
+  groups:[{title:'Bollicine',items:[{n:'Prosecco classico',p:'[€]'},{n:'Franciacorta',i:'Contadi Castaldi',p:'[€]'}]},{title:'Bianchi',items:[{n:'Lugana',i:'Bianco fermo',p:'[€]'},{n:'Donnafugata',i:'Bianco fermo',p:'[€]'}]},{title:'Rossi fermi',items:[{n:'Primitivo',p:'[€]'},{n:'Nero di Troia',p:'[€]'},{n:'Valpolicella',p:'[€]'}]}]},
  {key:'beer',label:'Beer',title:'Birre',kicker:'Birre',lead:'',
-  groups:[{items:[{n:'[Birra 1]',p:'[€]'},{n:'[Birra 2]',p:'[€]'}]}]},
+  groups:[{items:[{n:'Ichnusa',p:'[€]'},{n:'Menabrea',p:'[€]'}]}]},
  {key:'soft',label:'Soft',title:'Soft drink',kicker:'Analcolici',lead:'',
   groups:[{items:[{n:'[Soft drink 1]',p:'[€]'},{n:'[Soft drink 2]',p:'[€]'}]}]}
 ];
@@ -255,8 +255,8 @@ const MENU_EN=[
  {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
   groups:[{title:'Gin'},{title:'Vodka'},{title:'Rum & Whiskey'}]},
  {kicker:'Wine selection',lead:'By the glass or by the bottle.',
-  groups:[{title:'Sparkling',items:[{n:'[Wine 1]',i:'[winery / area]'}]},{title:'White',items:[{n:'Lugana',i:'Still white'},{n:'Donnafugata',i:'Still white'}]},{title:'Red',items:[{n:'[Wine 3]',i:'[winery / area]'}]}]},
- {title:'Beers',kicker:'Beers',lead:'',groups:[{items:[{n:'[Beer 1]'},{n:'[Beer 2]'}]}]},
+  groups:[{title:'Sparkling',items:[{n:'Prosecco classico'},{n:'Franciacorta',i:'Contadi Castaldi'}]},{title:'White',items:[{n:'Lugana',i:'Still white'},{n:'Donnafugata',i:'Still white'}]},{title:'Still reds',items:[{n:'Primitivo'},{n:'Nero di Troia'},{n:'Valpolicella'}]}]},
+ {title:'Beers',kicker:'Beers',lead:'',groups:[{items:[{n:'Ichnusa'},{n:'Menabrea'}]}]},
  {title:'Soft drinks',kicker:'Non-alcoholic',lead:'',groups:[{items:[{n:'[Soft drink 1]'},{n:'[Soft drink 2]'}]}]}
 ];
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
