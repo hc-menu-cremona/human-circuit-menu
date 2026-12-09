@@ -223,14 +223,14 @@ const MENU=[
  {key:'cocktail',label:'Cocktail',title:'Signature cocktails',kicker:'3 drink speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
   note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
-   {n:'DARK',d:'Vodka infusa al caffè con banana e cioccolato, e caffè della moka appena fatto — servito caldo o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
+   {n:'DARK',d:'Vodka infusa al caffè con banana e cioccolato — servito caldo o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
    {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco e vivace, e brilla sotto le luci.',p:'[€]'},
    {n:'GROOVE',d:'Campari, whisky e Angostura con top di tonica — amaro, intenso e lungo.',p:'[€]'}]}]},
  {key:'food',label:'Food',title:'Cibo',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
   note:'Allergeni: chiedi al personale.',
   groups:[{items:[{n:'Hot dog',d:'Wurstel, coppa, formaggio, ketchup e salsa per hamburger',p:'[€]'}]}]},
  {key:'spirits',label:'Spirits',title:'Distillati',kicker:'Distillati & combo',lead:'Singolo o combo con mixer.',
-  note:'Combo = distillato + tonica / soda / ginger beer',combo:true,
+  note:'Long drink = distillato doppio + soft drink',combo:true,
   groups:[
    {title:'Gin',items:[{n:'[Gin 1]',p:'[€]',c:'[€]'},{n:'[Gin 2]',p:'[€]',c:'[€]'},{n:'[Gin 3]',p:'[€]',c:'[€]'}]},
    {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
@@ -252,7 +252,7 @@ const MENU_EN=[
   groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with freshly brewed moka coffee — served hot or over ice.',x:'Whipped cream on request +€0.50'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh and lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense, with a long finish.'}]}]},
  {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask our staff.',
   groups:[{items:[{n:'Hot dog',d:'Frankfurter, coppa, cheese, ketchup and burger sauce'}]}]},
- {kicker:'Spirits & combos',lead:'Single or combo with a mixer.',note:'Combo = spirit + tonic / soda / ginger beer',combo:'SINGLE · COMBO',
+ {kicker:'Spirits & combos',lead:'Single or combo with a mixer.',note:'Long drink = double spirit + soft drink',combo:'SHOT · LONG DRINK',
   groups:[{title:'Gin'},{title:'Vodka'},{title:'Rum & Whisky'}]},
  {kicker:'Wine selection',lead:'By the glass or by the bottle.',
   groups:[{title:'Sparkling',items:[{n:'Prosecco classico'},{n:'Franciacorta',i:'Contadi Castaldi · Brut'}]},{title:'Still whites',items:[{n:'Lugana'},{n:'Donnafugata'},{n:'Custoza',i:'Cantina di Custoza'}]},{title:'Still reds',items:[{n:'Primitivo'},{n:'Nero di Troia'},{n:'Valpolicella'}]}]},
@@ -264,7 +264,7 @@ function renderMenu(i){
   cur=i; const b=MENU[i]; const E=LANG_NOW==='en'?MENU_EN[i]:null;
   const s=E?{label:b.label,title:TITLES_EN[i],combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
     groups:b.groups.map((g,gi)=>{const eg=E.groups[gi]||{};return {title:eg.title||g.title,items:g.items.map((it,ii)=>{const ei=(eg.items&&eg.items[ii])||{};return Object.assign({},it,ei)})}})}:b;
-  const comboLbl=E&&E.combo?E.combo:'SINGOLO · COMBO';
+  const comboLbl=E&&E.combo?E.combo:'SHOT · LONG DRINK';
   document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc((s.title||s.label).toUpperCase());
   let h='<div style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px;text-transform:uppercase">'+esc(s.kicker)+'</div><h1>'+esc(s.title||s.label)+'</h1><p class="lead">'+esc(s.lead)+'</p>';
   if(s.note) h+='<div class="note">'+esc(s.note)+'</div>';
