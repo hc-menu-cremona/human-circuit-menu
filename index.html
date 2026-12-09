@@ -146,13 +146,13 @@ h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
 
   <nav class="list">
     <a class="item main" href="#" onclick="show('menu');return false">
-      <div class="txt"><div class="n"><i></i>01</div><div class="t">Menu</div><div class="s" data-en="Cocktail · Food · Spirits · Wine · Beer · Soft drinks">Signature cocktails · Cibo · Distillati · Vino · Birre · Soft drink</div></div>
+      <div class="txt"><div class="n"><i></i>01</div><div class="t">Menu</div><div class="s" data-en="Signature cocktails · Food · Spirits · Wine · Beers · Soft drinks">Signature cocktails · Cibo · Distillati · Vino · Birre · Soft drink</div></div>
       <div class="go">→</div>
     </a>
 
     <a class="item" href="#" onclick="show('lineup');return false">
       <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <div class="txt"><div class="n"><i></i>02</div><div class="t">Line-up</div><div class="s" data-en="Times and artists of the night">Orari e artisti della serata</div></div>
+      <div class="txt"><div class="n"><i></i>02</div><div class="t">Line-up</div><div class="s" data-en="Set times &amp; line-up">Orari e artisti della serata</div></div>
       <div class="go">→</div>
     </a>
 
@@ -183,12 +183,12 @@ h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
   <div class="bar"><button class="back" onclick="show('hub')" data-en="← BACK">← INDIETRO</button><div class="lang" onclick="event.stopPropagation()"><button type="button" data-l="it" onclick="setLang('it')">IT</button><button type="button" data-l="en" onclick="setLang('en')">EN</button></div><span class="crumb"><em>02</em> / LINE-UP</span></div>
   <div class="n" style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted);margin-bottom:6px">HUMAN CIRCUIT · HYPE BAR</div>
   <h1>Line-up</h1>
-  <p class="lead" data-en="Times for the night. Subject to change.">Orari della serata. Possono variare.</p>
+  <p class="lead" data-en="Tonight's set times. Subject to change.">Orari della serata. Possono variare.</p>
   <div class="slot"><div class="h">19:00–20:00</div><div><div class="a">Abstract Collision b2b BRENO Z.</div></div></div>
   <div class="slot"><div class="h">20:00–21:00</div><div><div class="a">BRENO Z.</div></div></div>
   <div class="slot"><div class="h">21:00–22:00</div><div><div class="a">Abstract Collision</div></div></div>
   <div class="slot"><div class="h">22:00–23:00</div><div><div class="a">Simone Grandi</div></div></div>
-  <div class="slot"><div class="h">23:00–close</div><div><div class="a">Abstract Collision b3b BRENO Z. b3b Simone Grandi</div></div></div>
+  <div class="slot"><div class="h" data-en="23:00–close">23:00–chiusura</div><div><div class="a">Abstract Collision b3b BRENO Z. b3b Simone Grandi</div></div></div>
   <div class="foot">Hype Bar · Via Bissolati 95b, Cremona</div>
 </section>
 
@@ -220,43 +220,43 @@ function show(id){
 
 /* ===== CONTENUTI MENU (TODO: sostituire i segnaposto) ===== */
 const MENU=[
- {key:'cocktail',label:'Cocktail',title:'Signature cocktails',kicker:'3 speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
+ {key:'cocktail',label:'Cocktail',title:'Signature cocktails',kicker:'3 drink speciali · Human Circuit',lead:'Un drink per ogni momento della serata.',
   note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',
   groups:[{items:[
-   {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo, o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
-   {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco, vivace, e brilla sotto le luci.',p:'[€]'},
+   {n:'DARK',d:'Vodka infusa al caffè, banana e cioccolato con moka fresca — servito caldo o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'[€]'},
+   {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco e vivace, e brilla sotto le luci.',p:'[€]'},
    {n:'GROOVE',d:'Campari, whisky e Angostura con top di tonica — amaro, intenso e lungo.',p:'[€]'}]}]},
  {key:'food',label:'Food',title:'Cibo',kicker:'Selezione Hype Bar',lead:'Da accompagnare ai drink.',
-  note:'Allergeni: chiedi allo staff.',
-  groups:[{items:[{n:'Hot dog',d:'Wurstel, coppa, formaggio, ketchup e salsa burger',p:'[€]'}]}]},
+  note:'Allergeni: chiedi al personale.',
+  groups:[{items:[{n:'Hot dog',d:'Wurstel, coppa, formaggio, ketchup e salsa per hamburger',p:'[€]'}]}]},
  {key:'spirits',label:'Spirits',title:'Distillati',kicker:'Distillati & combo',lead:'Singolo o combo con mixer.',
   note:'Combo = distillato + tonica / soda / ginger',combo:true,
   groups:[
    {title:'Gin',items:[{n:'[Gin 1]',p:'[€]',c:'[€]'},{n:'[Gin 2]',p:'[€]',c:'[€]'},{n:'[Gin 3]',p:'[€]',c:'[€]'}]},
    {title:'Vodka',items:[{n:'[Vodka 1]',p:'[€]',c:'[€]'},{n:'[Vodka 2]',p:'[€]',c:'[€]'}]},
-   {title:'Rum & Whiskey',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
+   {title:'Rum e Whisky',items:[{n:'[Rum 1]',p:'[€]',c:'[€]'},{n:'[Whiskey 1]',p:'[€]',c:'[€]'}]}]},
  {key:'wine',label:'Wine',title:'Vino',kicker:'Selezione vini',lead:'Al calice o in bottiglia.',
-  groups:[{title:'Bollicine',items:[{n:'Prosecco classico',p:'[€]'},{n:'Franciacorta',i:'Contadi Castaldi · Brut',p:'[€]'}]},{title:'Bianchi',items:[{n:'Lugana',i:'Bianco fermo',p:'[€]'},{n:'Donnafugata',i:'Bianco fermo',p:'[€]'},{n:'Custoza',i:'Cantina di Custoza',p:'[€]'}]},{title:'Rossi fermi',items:[{n:'Primitivo',p:'[€]'},{n:'Nero di Troia',p:'[€]'},{n:'Valpolicella',p:'[€]'}]}]},
- {key:'beer',label:'Beer',title:'Birre',kicker:'Birre',lead:'',
+  groups:[{title:'Bollicine',items:[{n:'Prosecco classico',p:'[€]'},{n:'Franciacorta',i:'Contadi Castaldi · Brut',p:'[€]'}]},{title:'Bianchi fermi',items:[{n:'Lugana',p:'[€]'},{n:'Donnafugata',p:'[€]'},{n:'Custoza',i:'Cantina di Custoza',p:'[€]'}]},{title:'Rossi fermi',items:[{n:'Primitivo',p:'[€]'},{n:'Nero di Troia',p:'[€]'},{n:'Valpolicella',p:'[€]'}]}]},
+ {key:'beer',label:'Beer',title:'Birre',kicker:'Selezione birre',lead:'',
   groups:[{items:[{n:'Ichnusa',p:'[€]'},{n:'Menabrea',p:'[€]'}]}]},
  {key:'soft',label:'Soft',title:'Soft drink',kicker:'Analcolici',lead:'',
   groups:[{items:[{n:'Schweppes Tonica',p:'[€]'},{n:'Estathé',p:'[€]'},{n:'Lemonsoda',p:'[€]'},{n:'Sanpellegrino Aranciata',p:'[€]'},{n:'Coca-Cola',p:'[€]'},{n:'Coca-Cola Zero',p:'[€]'},{n:'Acqua Vaia',p:'[€]'}]}]}
 ];
 let cur=0;
 const TABS_IT=['Signature cocktails','Cibo','Distillati','Vino','Birre','Soft drink'];
-const TABS_EN=['Cocktail','Food','Spirits','Wine','Beer','Soft drinks'];
-const TITLES_EN=['Cocktail','Food','Spirits','Wine','Beers','Soft drinks'];
+const TABS_EN=['Signature cocktails','Food','Spirits','Wine','Beer','Soft drinks'];
+const TITLES_EN=['Signature cocktails','Food','Spirits','Wine','Beers','Soft drinks'];
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
- {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Recipes owned by the Human Circuit crew. Available while stocks last.',
-  groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with fresh moka — served hot, or over ice.',x:'Whipped cream on request +€0.50'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh, lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense and long.'}]}]},
- {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask the staff.',
-  groups:[{items:[{n:'Hot dog',d:'Wurstel, coppa, cheese, ketchup and burger sauce'}]}]},
- {kicker:'Spirits & combos',lead:'Single or combo with mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
-  groups:[{title:'Gin'},{title:'Vodka'},{title:'Rum & Whiskey'}]},
+ {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night.',note:'Original recipes by the Human Circuit crew. Available while stocks last.',
+  groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with freshly brewed moka coffee — served hot or over ice.',x:'Whipped cream on request +€0.50'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh and lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense, with a long finish.'}]}]},
+ {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask our staff.',
+  groups:[{items:[{n:'Hot dog',d:'Frankfurter, coppa, cheese, ketchup and burger sauce'}]}]},
+ {kicker:'Spirits & combos',lead:'Single or combo with a mixer.',note:'Combo = spirit + tonic / soda / ginger',combo:'SINGLE · COMBO',
+  groups:[{title:'Gin'},{title:'Vodka'},{title:'Rum & Whisky'}]},
  {kicker:'Wine selection',lead:'By the glass or by the bottle.',
-  groups:[{title:'Sparkling',items:[{n:'Prosecco classico'},{n:'Franciacorta',i:'Contadi Castaldi · Brut'}]},{title:'White',items:[{n:'Lugana',i:'Still white'},{n:'Donnafugata',i:'Still white'},{n:'Custoza',i:'Cantina di Custoza'}]},{title:'Still reds',items:[{n:'Primitivo'},{n:'Nero di Troia'},{n:'Valpolicella'}]}]},
- {title:'Beers',kicker:'Beers',lead:'',groups:[{items:[{n:'Ichnusa'},{n:'Menabrea'}]}]},
+  groups:[{title:'Sparkling',items:[{n:'Prosecco classico'},{n:'Franciacorta',i:'Contadi Castaldi · Brut'}]},{title:'Still whites',items:[{n:'Lugana'},{n:'Donnafugata'},{n:'Custoza',i:'Cantina di Custoza'}]},{title:'Still reds',items:[{n:'Primitivo'},{n:'Nero di Troia'},{n:'Valpolicella'}]}]},
+ {title:'Beers',kicker:'Beer selection',lead:'',groups:[{items:[{n:'Ichnusa'},{n:'Menabrea'}]}]},
  {title:'Soft drinks',kicker:'Non-alcoholic',lead:'',groups:[{items:[{n:'Schweppes Tonica'},{n:'Estathé'},{n:'Lemonsoda'},{n:'Sanpellegrino Aranciata'},{n:'Coca-Cola'},{n:'Coca-Cola Zero'},{n:'Vaia water'}]}]}
 ];
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
