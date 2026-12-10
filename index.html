@@ -239,8 +239,8 @@ const MENU=[
   groups:[{title:'Bollicine',items:[{n:'Prosecco classico',p:'€3,50'},{n:'Franciacorta',i:'Contadi Castaldi · Brut',p:'€7'}]},{title:'Bianchi fermi',items:[{n:'Lugana',p:'€4'},{n:'Donnafugata',p:'€4'},{n:'Custoza',i:'Cantina di Custoza',p:'€4'}]},{title:'Rossi fermi',items:[{n:'Primitivo',p:'€5'},{n:'Nero di Troia',p:'€5'},{n:'Valpolicella',p:'€5'}]}]},
  {key:'beer',label:'Beer',title:'Birre',kicker:'Selezione birre',lead:'',
   groups:[{items:[{n:'Ichnusa',p:'€4'},{n:'Menabrea',p:'€4'}]}]},
- {key:'soft',label:'Soft',title:'Soft drink',kicker:'Analcolici',lead:'Bibite: €3 / €3,50. Prezzi per prodotto da confermare.',
-  groups:[{items:[{n:'Schweppes Tonica',p:'[€]'},{n:'Estathé',p:'[€]'},{n:'Lemonsoda',p:'[€]'},{n:'Sanpellegrino Aranciata',p:'[€]'},{n:'Coca-Cola',p:'[€]'},{n:'Coca-Cola Zero',p:'[€]'},{n:'Acqua Vaia',p:'[€]'}]}]}
+ {key:'soft',label:'Soft',title:'Soft drink',kicker:'Analcolici',lead:'',
+  groups:[{items:[{n:'Schweppes Tonica',p:'€3,50'},{n:'Estathé',p:'€3,50'},{n:'Lemonsoda',p:'€3,50'},{n:'Sanpellegrino Aranciata',p:'€3,50'},{n:'Coca-Cola',p:'€3,50'},{n:'Coca-Cola Zero',p:'€3,50'},{n:'Acqua Vaia',p:'€3'}]}]}
 ];
 let cur=0;
 const TABS_IT=['Signature cocktails','Cibo','Distillati','Vino','Birre','Soft drink'];
@@ -257,7 +257,7 @@ const MENU_EN=[
  {kicker:'Wine selection',lead:'',
   groups:[{title:'Sparkling',items:[{n:'Prosecco classico',p:'€3.50'},{n:'Franciacorta',i:'Contadi Castaldi · Brut'}]},{title:'Still whites',items:[{n:'Lugana'},{n:'Donnafugata'},{n:'Custoza',i:'Cantina di Custoza'}]},{title:'Still reds',items:[{n:'Primitivo'},{n:'Nero di Troia'},{n:'Valpolicella'}]}]},
  {title:'Beers',kicker:'Beer selection',lead:'',groups:[{items:[{n:'Ichnusa'},{n:'Menabrea'}]}]},
- {title:'Soft drinks',kicker:'Non-alcoholic',lead:'Soft drinks: €3 / €3.50. Individual prices to be confirmed.',groups:[{items:[{n:'Schweppes Tonica'},{n:'Estathé'},{n:'Lemonsoda'},{n:'Sanpellegrino Aranciata'},{n:'Coca-Cola'},{n:'Coca-Cola Zero'},{n:'Vaia water'}]}]}
+ {title:'Soft drinks',kicker:'Non-alcoholic',lead:'',groups:[{items:[{n:'Schweppes Tonica',p:'€3.50'},{n:'Estathé',p:'€3.50'},{n:'Lemonsoda',p:'€3.50'},{n:'Sanpellegrino Aranciata',p:'€3.50'},{n:'Coca-Cola',p:'€3.50'},{n:'Coca-Cola Zero',p:'€3.50'},{n:'Vaia water',p:'€3'}]}]}
 ];
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderMenu(i){
