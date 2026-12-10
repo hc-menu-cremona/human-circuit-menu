@@ -221,7 +221,7 @@ function show(id){
 /* ===== CONTENUTI MENU (TODO: sostituire i segnaposto) ===== */
 const MENU=[
  {key:'cocktail',label:'Cocktail',title:'Signature cocktails',kicker:'3 drink speciali · Human Circuit',lead:'Un drink per ogni momento della serata. 1 cocktail €10 · 2 cocktail €15.',
-  note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte. Allergeni: chiedi al personale.',
+  note:'Ricette di proprietà della crew Human Circuit. Disponibili fino a esaurimento scorte.',foot:'Allergeni: chiedi al personale.',
   groups:[{items:[
    {n:'DARK',d:'Vodka infusa al caffè con banana e cioccolato — servito caldo o con ghiaccio.',x:'Panna montata su richiesta +€0,50',p:'€10'},
    {n:'DEEP',d:'Rum al matcha, kiwi e mela verde — fresco e vivace, e brilla sotto le luci.',p:'€10'},
@@ -244,7 +244,7 @@ const TABS_EN=['Signature cocktails','Food','Spirits','Wine','Beer','Soft drinks
 const TITLES_EN=['Signature cocktails','Food','Spirits','Wine','Beers','Soft drinks'];
 /* ===== ENGLISH (solo testi; prezzi e voci restano in MENU) ===== */
 const MENU_EN=[
- {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night. 1 cocktail €10 · 2 cocktails €15.',note:'Original recipes by the Human Circuit crew. Available while stocks last. Allergens: ask our staff.',
+ {kicker:'3 specials · Human Circuit',lead:'A drink for every moment of the night. 1 cocktail €10 · 2 cocktails €15.',note:'Original recipes by the Human Circuit crew. Available while stocks last.',foot:'Allergens: ask our staff.',
   groups:[{items:[{n:'DARK',d:'Coffee-infused vodka, banana and chocolate with freshly brewed moka coffee — served hot or over ice.',x:'Whipped cream on request +€0.50'},{n:'DEEP',d:'Matcha rum, kiwi and green apple — fresh and lively, and it glows under the lights.'},{n:'GROOVE',d:'Campari, whisky and Angostura topped with tonic — bitter, intense, with a long finish.'}]}]},
  {kicker:'Hype Bar selection',lead:'To go with your drinks.',note:'Allergens: ask our staff.',
   groups:[{items:[{n:'Hot dog',d:'Frankfurter, coppa, cheese, ketchup and burger sauce'}]}]},
@@ -258,7 +258,7 @@ const MENU_EN=[
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function renderMenu(i){
   cur=i; const b=MENU[i]; const E=LANG_NOW==='en'?MENU_EN[i]:null;
-  const s=E?{label:b.label,title:TITLES_EN[i],combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,
+  const s=E?{label:b.label,title:TITLES_EN[i],combo:b.combo,kicker:E.kicker,lead:E.lead,note:E.note||b.note,foot:E.foot||b.foot,
     groups:b.groups.map((g,gi)=>{const eg=E.groups[gi]||{};return {title:eg.title||g.title,items:g.items.map((it,ii)=>{const ei=(eg.items&&eg.items[ii])||{};return Object.assign({},it,ei)})}})}:b;
   const comboLbl=E&&E.combo?E.combo:'SHOT · LONG DRINK';
   document.getElementById('crumb').innerHTML='<em>0'+(i+1)+'</em> / '+esc((s.title||s.label).toUpperCase());
@@ -272,6 +272,7 @@ function renderMenu(i){
     });
     h+='</div>';
   });
+  if(s.foot) h+='<div class="ing" style="font-size:11px;margin-top:14px">'+esc(s.foot)+'</div>';
   document.getElementById('mbody').innerHTML=h;
   document.getElementById('tabs').innerHTML=MENU.map((m,j)=>'<button class="'+(j===i?'on':'')+'" onclick="renderMenu('+j+');scrollTo(0,0)">0'+(j+1)+'<br>'+esc((LANG_NOW==='en'?TABS_EN:TABS_IT)[j].toUpperCase())+'</button>').join('');
 }
