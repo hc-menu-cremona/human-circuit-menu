@@ -125,6 +125,12 @@ h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
 .slot{margin-bottom:var(--s3)}
 .top{row-gap:var(--s3)}
 </style>
+<style>
+.hc-privacy-wrap{position:fixed;z-index:999;bottom:max(12px,env(safe-area-inset-bottom));right:12px;left:12px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
+.hc-privacy-wrap button,.hc-privacy-wrap a{font:inherit;color:inherit}
+#hc-privacy{pointer-events:auto;background:#102716;color:#f6f2e5;border:1px solid #628567;border-radius:8px;max-width:420px;width:100%;padding:14px;font:14px/1.4 system-ui,sans-serif;max-height:62vh;overflow:auto;box-shadow:0 4px 18px #08180b88}
+#hc-privacy p{margin:0 0 10px}.hc-privacy-actions{display:flex;gap:8px;margin-bottom:5px}.hc-privacy-actions button,#hc-privacy-open{background:#1d4228;border:1px solid #93ad88;border-radius:4px;min-height:44px;padding:7px 14px;color:#fff;font:14px system-ui,sans-serif;cursor:pointer}.hc-privacy-actions button{flex:1}.hc-privacy-wrap summary{padding-block:8px;cursor:pointer}#hc-privacy-open{pointer-events:auto}#hub,#cover{padding-bottom:65px}#hc-privacy[hidden]{display:none}.hc-privacy-wrap :focus-visible{outline:2px solid #ffbf62;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -156,19 +162,19 @@ h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
       <div class="go">→</div>
     </a>
 
-    <a class="item" href="https://www.instagram.com/human_circuit/" target="_blank" rel="noopener">
+    <a class="item" href="https://www.instagram.com/human_circuit/" data-hc-count="hc_instagram" target="_blank" rel="noopener">
       <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
       <div class="txt"><div class="n"><i></i>03</div><div class="t handle">@human_circuit</div><div class="s">Instagram</div></div>
       <div class="go">↗</div>
     </a>
 
-    <a class="item" href="https://www.instagram.com/hype_bar_cremona/" target="_blank" rel="noopener">
+    <a class="item" href="https://www.instagram.com/hype_bar_cremona/" data-hc-count="hype_instagram" target="_blank" rel="noopener">
       <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
       <div class="txt"><div class="n"><i></i>04</div><div class="t handle">@hype_bar_cremona</div><div class="s">Instagram</div></div>
       <div class="go">↗</div>
     </a>
 
-    <a class="item" href="https://t.me/tobecontinued26" target="_blank" rel="noopener">
+    <a class="item" href="https://t.me/tobecontinued26" data-hc-count="hc_telegram" target="_blank" rel="noopener">
       <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg></div>
       <div class="txt"><div class="n"><i></i>05</div><div class="t">Telegram</div><div class="s" data-en="Join the Human Circuit group">Entra nel gruppo Human Circuit</div></div>
       <div class="go">↗</div>
@@ -194,6 +200,13 @@ h1{font-size:34px;line-height:1.05;text-transform:uppercase;margin-bottom:6px}
   <nav class="tabs" id="tabs"></nav>
 </section>
 
+<aside class="hc-privacy-wrap" aria-label="Privacy">
+<div id="hc-privacy" hidden>
+<p data-en="Optional counts. If you allow it, we count hub opens and taps on Instagram and Telegram links. The whole site works if you decline.">Conteggi facoltativi. Se accetti, contiamo le aperture dell’hub e i tocchi sui link a Instagram e Telegram. Puoi usare tutto il sito anche se rifiuti.</p>
+<div class="hc-privacy-actions"><button id="hc-privacy-decline" type="button" data-en="Decline">Rifiuta</button><button id="hc-privacy-allow" type="button" data-en="Allow">Accetta</button></div>
+<details><summary data-en="About these counts">Informazioni sui conteggi</summary>
+<p data-en="Data controller: Luca Zaglio. Contact: ztabasssistant@gmail.com.">Titolare del trattamento: Luca Zaglio. Contatto: ztabasssistant@gmail.com.</p><p data-en="With your consent, we keep four totals: hub opens, taps on Human Circuit’s Instagram, taps on Hype Bar’s Instagram, and taps on the Telegram group link.">Con il tuo consenso teniamo quattro totali: aperture dell’hub, tocchi sul profilo Instagram di Human Circuit, tocchi sul profilo Instagram di Hype Bar e tocchi sul link al gruppo Telegram.</p><p data-en="The counter does not store individual events, visitor IDs, IP addresses or browser details. Cloudflare may process network information, including IP addresses, to deliver and secure the site.">Nel contatore non conserviamo singoli eventi, identificativi dei visitatori, indirizzi IP o dati del browser. Cloudflare può trattare informazioni di rete, incluso l’indirizzo IP, per fornire e proteggere il sito.</p><p data-en="Your browser remembers your counting preference. You can change it in Privacy settings. Withdrawing consent stops future counting. Contact us for more information or to exercise your rights. You can complain to Italy’s Garante or another competent authority.">Il browser ricorda la tua scelta sui conteggi. Puoi modificarla in Impostazioni privacy: se revochi il consenso, i conteggi futuri si fermano. Per informazioni o per esercitare i tuoi diritti, scrivici al recapito indicato. Puoi presentare un reclamo al Garante o a un’altra autorità competente.</p><p data-en="Cloudflare may process network data outside the European Economic Area. For transfers, Cloudflare uses the EU-U.S. Data Privacy Framework or EU standard contractual clauses where applicable. You can contact me for details or a copy of the applicable safeguards.">Cloudflare può trattare i dati di rete al di fuori dello Spazio economico europeo. Per i trasferimenti, Cloudflare usa, quando applicabili, il Data Privacy Framework UE-USA o le clausole contrattuali standard dell'UE. Puoi scrivermi per maggiori informazioni o per una copia delle garanzie applicabili.</p><p><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a></p>
+</details></div><button id="hc-privacy-open" type="button" aria-controls="hc-privacy" data-en="Privacy settings">Impostazioni privacy</button></aside>
 <script>
 var LANG_NOW='it';
 function setLang(l){
@@ -274,6 +287,56 @@ function renderMenu(i){
 renderMenu(0);
 try{var sv=localStorage.getItem('hc_lang');if(sv==='en')setLang('en');else setLang('it')}catch(e){setLang('it')}
 const h=location.hash.slice(1); if(['hub','lineup','menu'].includes(h)) show(h);
+</script>
+<script>
+(() => {
+  const prefs = 'hc_aggregate_choice_v1';
+  let choice;
+  try { choice = localStorage.getItem(prefs); } catch {}
+  let sentOpen = false;
+  const post = (event) => {
+    if (choice !== 'allow') return;
+    try {
+      void fetch('/api/hc-count',{method:'POST',body:event,credentials:'omit',keepalive:true,
+        referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',mode:'same-origin'}).catch(()=>{});
+    } catch {}
+  };
+  function open() {
+    if (choice === 'allow' && !sentOpen && document.querySelector('#hub.active') && document.visibilityState === 'visible') {
+      sentOpen = true;
+      post('hub_open');
+    }
+  }
+  const panel = document.querySelector('#hc-privacy');
+  function display() {
+    panel.hidden = false;
+  }
+  function save(value) {
+    choice = value;
+    try { localStorage.setItem(prefs,value); } catch {}
+    panel.hidden = true;
+    open();
+  }
+  document.querySelector('#hc-privacy-allow').addEventListener('click',() => save('allow'));
+  document.querySelector('#hc-privacy-decline').addEventListener('click',() => save('decline'));
+  document.querySelector('#hc-privacy-open').addEventListener('click',display);
+  const hub = document.querySelector('#hub');
+  new MutationObserver(open).observe(hub,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',open);
+  document.addEventListener('prerenderingchange',open);
+  window.addEventListener('storage',(event) => {
+    if (event.key === prefs || event.key === null) choice = event.newValue;
+  });
+  const tap = (e) => {
+    if (!e.isTrusted || e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
+    const link = e.target instanceof Element && e.target.closest('a[data-hc-count]');
+    if (link) post(link.dataset.hcCount);
+  };
+  hub.addEventListener('click',tap);
+  hub.addEventListener('auxclick',tap);
+  if (choice !== 'allow' && choice !== 'decline') display();
+  open();
+})();
 </script>
 </body>
 </html>
