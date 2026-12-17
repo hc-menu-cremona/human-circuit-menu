@@ -131,6 +131,10 @@ body:has(#hub.active),body:has(#lineup.active){background-color:#c8421f}
 #hub .lang button.on,#lineup .lang button.on{color:#185a32}
 </style>
 <style>
+#hub.active ~ .hc-privacy-wrap #hc-privacy-open{display:none}
+.hc-privacy-footer{text-align:center;margin-top:auto}
+.hc-privacy-link{min-width:44px;min-height:44px;padding:4px 8px;color:#fff;background:none;border:0;font:13px/1.25 system-ui,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.hc-privacy-link:focus-visible{outline:2px solid #ffbf62;outline-offset:2px}
 .hc-privacy-wrap{position:fixed;z-index:999;bottom:max(12px,env(safe-area-inset-bottom));right:12px;left:12px;display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:none}
 .hc-privacy-wrap button,.hc-privacy-wrap a{font:inherit;color:inherit}
 #hc-privacy{pointer-events:auto;background:#102716;color:#f6f2e5;border:1px solid #628567;border-radius:8px;max-width:420px;width:100%;padding:14px;font:14px/1.4 system-ui,sans-serif;max-height:62vh;overflow:auto;box-shadow:0 4px 18px #08180b88}
@@ -186,7 +190,10 @@ body:has(#hub.active),body:has(#lineup.active){background-color:#c8421f}
     </a>
   </nav>
 
-  <div class="foot">@human_circuit · @hype_bar_cremona</div>
+  <footer class="hc-privacy-footer">
+    <div class="foot">@human_circuit · @hype_bar_cremona</div>
+    <button class="hc-privacy-link" type="button" aria-controls="hc-privacy" data-en="Privacy settings">Impostazioni privacy</button>
+  </footer>
 </section>
 
 <!-- 3 · LINE-UP -->
@@ -319,18 +326,24 @@ const h=location.hash.slice(1); if(['hub','lineup','menu'].includes(h)) show(h);
     }
   }
   const panel = document.querySelector('#hc-privacy');
-  function display() {
+  let footerOpener = null;
+  function display(event) {
+    footerOpener = event?.currentTarget?.classList.contains('hc-privacy-link') ? event.currentTarget : null;
     panel.hidden = false;
+    if (footerOpener) panel.querySelector('summary').focus({preventScroll:true});
   }
   function save(value) {
     choice = value;
     try { localStorage.setItem(prefs,value); } catch {}
     panel.hidden = true;
+    if (footerOpener?.offsetParent) footerOpener.focus({preventScroll:true});
+    footerOpener = null;
     open();
   }
   document.querySelector('#hc-privacy-allow').addEventListener('click',() => save('allow'));
   document.querySelector('#hc-privacy-decline').addEventListener('click',() => save('decline'));
   document.querySelector('#hc-privacy-open').addEventListener('click',display);
+  document.querySelector('.hc-privacy-link').addEventListener('click',display);
   const hub = document.querySelector('#hub');
   new MutationObserver(open).observe(hub,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',open);
